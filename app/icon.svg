@@ -1,0 +1,38 @@
+<svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Outer Rounded Container -->
+  <rect width="48" height="48" rx="12" fill="#081726" />
+  
+  <!-- Subtle Inner Border -->
+  <rect x="2.5" y="2.5" width="43" height="43" rx="9.5" stroke="#C2A25C" stroke-width="1.2" stroke-opacity="0.8" />
+  <rect x="5.5" y="5.5" width="37" height="37" rx="6.5" stroke="#C2A25C" stroke-width="0.6" stroke-opacity="0.35" stroke-dasharray="2 2" />
+
+  <!-- Corner Accent Micro-diamonds -->
+  <path d="M7 7L8 8L7 9L6 8Z" fill="#C2A25C" />
+  <path d="M41 7L42 8L41 9L40 8Z" fill="#C2A25C" />
+  <path d="M7 41L8 42L7 43L6 42Z" fill="#C2A25C" />
+  <path d="M41 41L42 42L41 43L40 42Z" fill="#C2A25C" />
+
+  <!-- Monogram Crest: Stylized Interlocking C & G -->
+  <!-- Letter C -->
+  <path 
+    d="M24 14.5C18.2 14.5 13.5 18.8 13.5 24C13.5 29.2 18.2 33.5 24 33.5C27.2 33.5 29.8 32.2 31.4 30.2L28.8 28.2C27.6 29.6 25.9 30.5 24 30.5C20.2 30.5 17 27.6 17 24C17 20.4 20.2 17.5 24 17.5C25.9 17.5 27.5 18.4 28.7 19.7L31.3 17.7C29.6 15.7 27 14.5 24 14.5Z" 
+    fill="url(#goldGradient)" 
+  />
+
+  <!-- Letter G Crossbar & Stem Accent -->
+  <path 
+    d="M27.5 22.8H34.5V31.5H31.5V25.8H27.5V22.8Z" 
+    fill="url(#goldGradient)" 
+  />
+
+  <!-- Center Micro Sparkle / Diamond Star -->
+  <path d="M24 22L24.8 23.5L26.3 24.3L24.8 25.1L24 26.6L23.2 25.1L21.7 24.3L23.2 23.5Z" fill="#F8F5EE" opacity="0.9" />
+
+  <defs>
+    <linearGradient id="goldGradient" x1="13.5" y1="14.5" x2="34.5" y2="33.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5D3A1" />
+      <stop offset="50%" stop-color="#C2A25C" />
+      <stop offset="100%" stop-color="#9E7E36" />
+    </linearGradient>
+  </defs>
+</svg>

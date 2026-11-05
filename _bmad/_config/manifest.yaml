@@ -1,0 +1,23 @@
+installation:
+  version: 6.12.4
+  installDate: 2026-11-04T21:55:22.798Z
+  lastUpdated: 2026-11-04T21:55:22.798Z
+  installShims: false
+modules:
+  - name: core
+    version: 6.12.4
+    installDate: 2026-11-04T21:55:22.452Z
+    lastUpdated: 2026-11-04T21:55:22.796Z
+    source: built-in
+    npmPackage: null
+    repoUrl: null
+  - name: bmm
+    version: 6.12.4
+    installDate: 2026-11-04T21:55:22.683Z
+    lastUpdated: 2026-11-04T21:55:22.798Z
+    source: built-in
+    npmPackage: null
+    repoUrl: null
+ides:
+  - antigravity
+  - cursor
