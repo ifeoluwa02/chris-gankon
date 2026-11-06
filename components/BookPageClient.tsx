@@ -20,6 +20,9 @@ import {
   Globe2,
   FileText,
   X,
+  Flame,
+  Eye,
+  AlertTriangle,
 } from "lucide-react";
 
 interface BookFormat {
@@ -32,14 +35,14 @@ interface BookFormat {
   variantId: string;
 }
 
-export default function BookPage() {
+export default function BookPageClient() {
   const [selectedFormat, setSelectedFormat] = useState<string>("hardcover");
   const [quantity, setQuantity] = useState<number>(1);
   const [checkoutModalOpen, setCheckoutModalOpen] = useState<boolean>(false);
   const [excerptModalOpen, setExcerptModalOpen] = useState<boolean>(false);
-  const [expandedChapter, setExpandedChapter] = useState<number | null>(null);
+  const [expandedChapter, setExpandedChapter] = useState<number | null>(0);
 
-  // Shopify Store configuration (can be updated via environment variable)
+  // Shopify Store configuration
   const shopifyStore = process.env.NEXT_PUBLIC_SHOPIFY_STORE || "chris-gankon.myshopify.com";
 
   const formats: BookFormat[] = [
@@ -48,16 +51,16 @@ export default function BookPage() {
       name: "Collector's Hardcover",
       price: 34.99,
       badge: "Most Popular",
-      weight: "Heavyweight Clothbound · Ribbon Marker",
-      description: "Embossed gold foil lettering on midnight navy linen, featuring archival-grade acid-free paper.",
+      weight: "Gold Foil Dust Jacket · Heavyweight Clothbound",
+      description: "Custom gold foil stamping on midnight navy cloth, premium archival paper, and gold satin ribbon marker.",
       variantId: "472910381001",
     },
     {
       id: "paperback",
       name: "Standard Paperback",
       price: 24.99,
-      weight: "Durable Soft-Touch Matte",
-      description: "Designed for study groups, classrooms, and everyday marginalia with lay-flat binding.",
+      weight: "Velvet Soft-Touch Matte Cover",
+      description: "Designed for intensive study, congregational reading groups, and personal notes with lay-flat binding.",
       variantId: "472910381002",
     },
     {
@@ -65,8 +68,8 @@ export default function BookPage() {
       name: "Digital Suite (ePub + PDF)",
       price: 14.99,
       badge: "Instant Delivery",
-      weight: "Digital Download · DRM-Free",
-      description: "Immediate download formatted for Kindle, Apple Books, Kobo, tablets, and PDF annotation.",
+      weight: "Immediate Digital Download · DRM-Free",
+      description: "Optimized for Kindle, Apple Books, Kobo, iPad, and desktop annotation apps with interactive links.",
       variantId: "472910381003",
     },
   ];
@@ -74,39 +77,59 @@ export default function BookPage() {
   const chapters = [
     {
       num: "Chapter 01",
-      title: "The African Theological Horizon",
-      summary: "Examining the lived realities of faith across urban and rural African landscapes, breaking free from inherited colonial paradigms to understand indigenous Christian vitality.",
-      pages: "pp. 1–34",
+      title: "The Sobering Reality: Not Every Voice Speaks of God",
+      summary:
+        "The contemporary church is inundated with self-proclaimed prophetic declarations. This chapter establishes the theological urgency of spiritual discernment in an age that confuses charismatic showmanship with holy commission.",
+      pages: "pp. 1–28",
     },
     {
       num: "Chapter 02",
-      title: "Pentecostalism as Public Movement",
-      summary: "How contemporary charismatic communities in Nigeria, Kenya, and Ghana are reshaping civic conscience, enterprise, and social welfare.",
-      pages: "pp. 35–78",
+      title: "The Ancient Archetype of Balaam: Gifting Twisted by Ambition",
+      summary:
+        "A rigorous exegetical dive into Numbers 22–24. Balaam possessed authentic prophetic sensitivity, yet his inner compass was compromised by the royal prestige, wealth, and honors of King Balak.",
+      pages: "pp. 29–64",
     },
     {
       num: "Chapter 03",
-      title: "The Scholar at the Crossroad",
-      summary: "Bridging the traditional divide between seminary academic rigor, ecclesiastical pulpits, and grassroots community organizing.",
-      pages: "pp. 79–112",
+      title: "Seductive Spirituality & The Tactics of Manipulation",
+      summary:
+        "Examining how modern prophetic figures exploit psychological vulnerability, spiritual anxiety, and cultural superstition to establish personal control and financial leverage over congregants.",
+      pages: "pp. 65–102",
     },
     {
       num: "Chapter 04",
-      title: "Political Discipleship & Public Ethics",
-      summary: "A biblical and sociological framework for believers entering statecraft, civil service, policy advocacy, and public accountability.",
-      pages: "pp. 113–158",
+      title: "Moral Flexibility and Deceptive Revelation",
+      summary:
+        "When prophets adjust divine truth to suit political patrons or wealthy donors. Tracing the devastating erosion of prophetic integrity when truth is modified for private convenience.",
+      pages: "pp. 103–140",
     },
     {
       num: "Chapter 05",
-      title: "Intercultural Formation for the Next Era",
-      summary: "Cultivating leaders capable of navigating ethnic pluralism, global institutional dynamics, and generational transition.",
-      pages: "pp. 159–204",
+      title: "The Commercialization of the Prophetic: Faith as Merchandise",
+      summary:
+        "How sacred blessings, deliverance, and divine counsel have been transformed into transactional commodities. An unflinching exposure of spiritual extortion and the prosperity of deceit.",
+      pages: "pp. 141–182",
     },
     {
       num: "Chapter 06",
-      title: "A Continuing Dialogue: The Way Forward",
-      summary: "Actionable manifestos for theological institutions, civic mentors, and young African changemakers poised for the global stage.",
-      pages: "pp. 205–242",
+      title: "Infiltration: How Distortions Enter Modern Churches",
+      summary:
+        "Distortions rarely arrive shouting heresy; they enter quietly under the guise of zeal and supernatural demonstration, gradually blinding leadership and displacing Christ-centered worship.",
+      pages: "pp. 183–218",
+    },
+    {
+      num: "Chapter 07",
+      title: "The Angel with the Drawn Sword: Divine Resistance",
+      summary:
+        "The dramatic moment on the road: God resists Balaam through an angel with a drawn sword and the mouth of a donkey. Understanding how divine judgment confronts compromised spiritual leaders.",
+      pages: "pp. 219–254",
+    },
+    {
+      num: "Chapter 08",
+      title: "Restoring Purity: A Church Led by God's True Voice",
+      summary:
+        "A practical, urgent roadmap for pastors, leaders, and believers to reclaim biblical purity, institute accountability, and raise prophets who tremble at God's word rather than gold.",
+      pages: "pp. 255–298",
     },
   ];
 
@@ -114,12 +137,9 @@ export default function BookPage() {
   const totalPrice = (currentFormat.price * quantity).toFixed(2);
 
   // Generate Shopify Checkout Permalink
-  // In Shopify, hitting /cart/{variant_id}:{quantity}?checkout triggers guest checkout natively
   const shopifyCheckoutUrl = `https://${shopifyStore}/cart/${currentFormat.variantId}:${quantity}?checkout`;
 
   const handleProceedToShopify = () => {
-    // If running in development with dummy ID, open modal to show how checkout parameters work
-    // In production with live store domain, it redirects to the URL:
     if (shopifyStore.includes("myshopify.com") && !process.env.NEXT_PUBLIC_SHOPIFY_STORE) {
       setCheckoutModalOpen(true);
     } else {
@@ -132,14 +152,14 @@ export default function BookPage() {
       <Navbar />
 
       <main className="flex-1">
-        {/* ===================== HERO / SHOWCASE ===================== */}
+        {/* ===================== HERO / 3D BOOK SHOWCASE ===================== */}
         <section className="bg-[#081726] text-white pt-8 pb-16 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28 relative overflow-hidden">
-          {/* Subtle ambient lighting */}
+          {/* Ambient Lighting */}
           <div className="absolute top-1/4 -right-10 w-[500px] h-[500px] bg-sky-900/25 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-10 w-[400px] h-[400px] bg-gold-600/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-10 w-[400px] h-[400px] bg-gold-600/15 rounded-full blur-3xl pointer-events-none" />
 
           <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
-            {/* Breadcrumb */}
+            {/* Breadcrumb Navigation */}
             <div className="mb-8">
               <Link
                 href="/"
@@ -151,77 +171,67 @@ export default function BookPage() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-              {/* Left Column: 3D Book Presentation */}
+              
+              {/* Left Column: Realistic 3D Book Presentation */}
               <div className="lg:col-span-5 flex flex-col items-center">
-                <div className="relative w-full max-w-[280px] sm:max-w-[340px] aspect-[1/1.42] bg-[#F7F4EB] text-navy-950 p-6 sm:p-9 rounded-r-2xl rounded-l-md shadow-[25px_30px_70px_rgba(0,0,0,0.7)] flex flex-col justify-between border-l-[6px] border-l-[#C2B79E] border border-[#E5DFC9] transform lg:-rotate-2 hover:rotate-0 transition-transform duration-500">
-                  {/* Spine Highlight Shadow */}
-                  <div className="absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/20 to-transparent pointer-events-none" />
-
-                  {/* Top Author Metadata */}
-                  <div className="flex justify-between items-start">
-                    <div className="text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-navy-900/80 leading-tight">
-                      CHRIS ENOCH<br />ANTHONY GANKON
-                    </div>
-                    <span className="text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-gold-400/20 text-navy-900 border border-gold-400/40">
-                      NEW RELEASE
-                    </span>
-                  </div>
-
-                  {/* Title & Arch Motif */}
-                  <div className="space-y-4 my-auto text-center py-6">
-                    <h1 className="text-4xl sm:text-5xl font-serif font-normal text-navy-900 tracking-tight leading-none">
-                      New<br />book.
-                    </h1>
-                    <div className="w-28 sm:w-36 h-14 sm:h-16 mx-auto relative opacity-85">
-                      <Image
-                        src="/assets/Book_motif.svg"
-                        alt="Book motif"
-                        fill
-                        className="object-contain"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Subtitle & details */}
-                  <div className="space-y-1 text-center">
-                    <div className="text-[9px] sm:text-[10px] font-bold tracking-widest uppercase text-navy-900/60">
-                      FAITH · CULTURE · PUBLIC LIFE
-                    </div>
-                    <div className="text-[8px] sm:text-[9px] font-medium tracking-wider text-slate-500 uppercase">
-                      INTERCULTURAL MONOGRAPH SERIES
-                    </div>
-                  </div>
+                <div className="relative w-full max-w-[280px] sm:max-w-[340px] aspect-[1/1.49] rounded-r-2xl rounded-l-sm shadow-[25px_30px_70px_rgba(0,0,0,0.85)] overflow-hidden border-l-[7px] border-l-[#21160b] border-t border-r border-b border-white/20 transform lg:-rotate-2 hover:rotate-0 transition-transform duration-500 group">
+                  <Image
+                    src="/assets/book-cover.png"
+                    alt="Prophets with the Spirit of Balaam by Chris E. Anthony Gankon"
+                    fill
+                    priority
+                    className="object-cover"
+                  />
+                  {/* Spine depth shadow */}
+                  <div className="absolute inset-y-0 left-0 w-3 sm:w-4 bg-gradient-to-r from-black/60 via-black/25 to-transparent pointer-events-none" />
+                  {/* Subtle surface lighting sheen */}
+                  <div className="absolute inset-0 bg-gradient-to-tr from-black/25 via-transparent to-white/10 pointer-events-none" />
                 </div>
 
-                <div className="flex items-center gap-2 mt-4 text-[10px] sm:text-[11px] font-semibold tracking-widest uppercase text-slate-400 text-center">
-                  <span>TYPOGRAPHIC CONCEPT · NOT FINAL COVER ART</span>
+                <div className="flex items-center gap-2 mt-5 text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-gold-400 text-center">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>AUTHOR'S OFFICIAL EDITION</span>
                 </div>
 
-                {/* Free Preview Trigger */}
+                {/* Free Excerpt Preview Trigger */}
                 <button
                   type="button"
                   onClick={() => setExcerptModalOpen(true)}
-                  className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-gold-400 hover:text-gold-300 underline underline-offset-4 transition-colors"
+                  className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-gold-400 hover:text-gold-300 underline underline-offset-4 transition-colors"
                 >
                   <BookOpen className="w-4 h-4" />
                   <span>Read Chapter 1 Excerpt Online</span>
                 </button>
               </div>
 
-              {/* Right Column: Title, Format Selectors & Shopify Checkout Trigger */}
+              {/* Right Column: Title, Synopsis, Format Selectors & Shopify Order */}
               <div className="lg:col-span-7 space-y-6 sm:space-y-8">
                 <div className="space-y-3">
                   <div className="inline-flex items-center gap-2 border border-gold-400/40 px-3 py-1 rounded text-[10px] sm:text-[11px] font-semibold tracking-widest text-gold-300 uppercase">
                     <Sparkles className="w-3.5 h-3.5 text-gold-400" />
-                    <span>AUTHORITATIVE EDITION</span>
+                    <span>NEW MONOGRAPH RELEASE</span>
                   </div>
 
-                  <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-gold-400 leading-[1.05]">
-                    A New Chapter.<br />A Continuing Dialogue.
-                  </h2>
+                  <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08]">
+                    Prophets with the <span className="text-gold-400">Spirit of Balaam</span>
+                  </h1>
 
-                  <p className="text-sm sm:text-base text-slate-300 font-light leading-relaxed max-w-2xl">
-                    By <strong>Chris Enoch Anthony Gankon</strong>. A seminal exploration bridging African Christianity, intercultural scholarship, and ethical leadership in the public square.
+                  <p className="text-base sm:text-lg lg:text-xl font-serif italic text-gold-300/95 font-light leading-snug">
+                    Exposing Deceptive Revelation, Seductive Spirituality &amp; the Commercialization of the Prophetic
+                  </p>
+
+                  <p className="text-xs sm:text-sm font-semibold tracking-widest uppercase text-slate-300 pt-1">
+                    WRITTEN BY: <strong className="text-gold-400">CHRIS E. ANTHONY GANKON (Ph.D)</strong>
+                  </p>
+                </div>
+
+                {/* Synopsis / Blurb from Back Cover */}
+                <div className="bg-white/5 border border-white/10 rounded-2xl p-5 sm:p-6 space-y-3">
+                  <p className="text-xs sm:text-sm text-slate-200 font-light leading-relaxed">
+                    <strong className="text-white font-medium">Prophets with the Spirit of Balaam</strong> exposes a sobering truth: not every prophetic voice speaks of God — some are driven by the same ancient spirit that corrupted Balaam. With piercing clarity and biblical depth, this book traces how genuine spiritual gifting can be twisted by greed, ambition, and compromise, turning what should be a holy calling into a tool for personal gain.
+                  </p>
+                  <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
+                    Drawing from the dramatic account of Balaam in the book of Numbers alongside modern patterns in today's prophetic culture, this work uncovers the subtle tactics of seductive spirituality, manipulation, moral flexibility, deceptive revelation, and the commercialization of the prophetic.
                   </p>
                 </div>
 
@@ -261,17 +271,17 @@ export default function BookPage() {
                   </div>
                 </div>
 
-                {/* Selected Edition Details */}
-                <div className="bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-5 space-y-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-gold-400 block">
-                    Edition Highlights
+                {/* Selected Edition Highlights */}
+                <div className="bg-[#FAF8F5]/10 border border-gold-400/20 rounded-2xl p-4 sm:p-5 space-y-1.5">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-gold-400 block">
+                    Edition Specification
                   </span>
-                  <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-200 font-light leading-relaxed">
                     {currentFormat.description}
                   </p>
                 </div>
 
-                {/* Quantity & Checkout Actions (Direct to Shopify Guest Checkout) */}
+                {/* Quantity & Order Button (Shopify Guest Checkout) */}
                 <div className="space-y-4 pt-2">
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                     {/* Quantity Picker */}
@@ -312,11 +322,11 @@ export default function BookPage() {
                   <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs text-slate-300 pt-1">
                     <div className="flex items-center gap-2">
                       <ShieldCheck className="w-4 h-4 text-gold-400 flex-shrink-0" />
-                      <span>No account required · Guest checkout</span>
+                      <span>No account required · Guest checkout via Shopify</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Truck className="w-4 h-4 text-gold-400 flex-shrink-0" />
-                      <span>Tracked DHL / FedEx worldwide</span>
+                      <span>Tracked DHL / FedEx delivery worldwide</span>
                     </div>
                   </div>
                 </div>
@@ -326,73 +336,93 @@ export default function BookPage() {
           </div>
         </section>
 
-        {/* ===================== THE THREE CORE PILLARS ===================== */}
+        {/* ===================== THREE THEMATIC FOUNDATIONS ===================== */}
         <section className="py-16 sm:py-24 bg-white border-b border-cream-200">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
             <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-              <span className="text-xs font-bold tracking-widest text-gold-600 uppercase block">
+              <span className="text-xs font-bold tracking-widest text-[#C2A25C] uppercase block">
                 THEMATIC ARCHITECTURE
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-navy-900">
-                Inside the Monograph: Three Foundations
+                Inside the Work: Three Core Revelations
               </h2>
               <p className="text-sm sm:text-base text-slate-600 font-light">
-                Developed over a decade of field research, seminar dialogues, and public engagement.
+                A fearless dissection of ancient archetypes and their contemporary manifestations.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="p-8 rounded-2xl bg-[#F8F5EE] border border-cream-300 space-y-4">
-                <div className="w-10 h-10 rounded-full bg-navy-900 text-gold-400 flex items-center justify-center font-bold text-sm">
-                  01
+              
+              {/* Foundation 1 */}
+              <div className="p-8 rounded-3xl bg-[#F8F5EE] border border-cream-300 space-y-4 shadow-sm flex flex-col justify-between">
+                <div className="space-y-4">
+                  <div className="w-12 h-12 rounded-2xl bg-[#081726] text-gold-400 flex items-center justify-center">
+                    <Flame className="w-6 h-6 text-gold-400" />
+                  </div>
+                  <h3 className="text-xl font-bold text-navy-900 tracking-tight">
+                    The Ancient Archetype of Balaam
+                  </h3>
+                  <p className="text-xs sm:text-sm text-navy-900/80 leading-relaxed font-light">
+                    Numbers 22 proves that authentic spiritual gifting does not guarantee personal righteousness. When gifting is untethered from moral obedience, it becomes susceptible to royal flatterers, cash bounties, and personal advancement.
+                  </p>
                 </div>
-                <h3 className="text-xl font-bold text-navy-900">
-                  African Ecclesial Reality
-                </h3>
-                <p className="text-sm text-navy-900/80 leading-relaxed font-light">
-                  A grounded reassessment of contemporary African Pentecostal and historic church movements—moving beyond superficial caricatures to probe real community transformation.
-                </p>
+                <div className="pt-4 border-t border-cream-300 text-xs font-semibold text-gold-700">
+                  Biblical Analysis · Numbers 22–24
+                </div>
               </div>
 
-              <div className="p-8 rounded-2xl bg-[#F8F5EE] border border-cream-300 space-y-4">
-                <div className="w-10 h-10 rounded-full bg-navy-900 text-gold-400 flex items-center justify-center font-bold text-sm">
-                  02
+              {/* Foundation 2 */}
+              <div className="p-8 rounded-3xl bg-[#F8F5EE] border border-cream-300 space-y-4 shadow-sm flex flex-col justify-between">
+                <div className="space-y-4">
+                  <div className="w-12 h-12 rounded-2xl bg-[#081726] text-gold-400 flex items-center justify-center">
+                    <AlertTriangle className="w-6 h-6 text-gold-400" />
+                  </div>
+                  <h3 className="text-xl font-bold text-navy-900 tracking-tight">
+                    The Commercialization of the Prophetic
+                  </h3>
+                  <p className="text-xs sm:text-sm text-navy-900/80 leading-relaxed font-light">
+                    How contemporary church leaders employ seductive spirituality, manipulation, performative theatrics, and transactional 'seed faith' to extract wealth from searching believers while preaching compromise.
+                  </p>
                 </div>
-                <h3 className="text-xl font-bold text-navy-900">
-                  Public &amp; Political Ethics
-                </h3>
-                <p className="text-sm text-navy-900/80 leading-relaxed font-light">
-                  Practical guidelines for public discipleship: how Christian conviction speaks meaningfully to governance, social justice, resource stewardship, and institutional integrity.
-                </p>
+                <div className="pt-4 border-t border-cream-300 text-xs font-semibold text-gold-700">
+                  Contemporary Church Critique
+                </div>
               </div>
 
-              <div className="p-8 rounded-2xl bg-[#F8F5EE] border border-cream-300 space-y-4">
-                <div className="w-10 h-10 rounded-full bg-navy-900 text-gold-400 flex items-center justify-center font-bold text-sm">
-                  03
+              {/* Foundation 3 */}
+              <div className="p-8 rounded-3xl bg-[#F8F5EE] border border-cream-300 space-y-4 shadow-sm flex flex-col justify-between">
+                <div className="space-y-4">
+                  <div className="w-12 h-12 rounded-2xl bg-[#081726] text-gold-400 flex items-center justify-center">
+                    <Eye className="w-6 h-6 text-gold-400" />
+                  </div>
+                  <h3 className="text-xl font-bold text-navy-900 tracking-tight">
+                    A Wake-Up Call for Spiritual Purity
+                  </h3>
+                  <p className="text-xs sm:text-sm text-navy-900/80 leading-relaxed font-light">
+                    Bold, insightful, and urgently needed guidelines to restore holy fear, integrity, and discernment to prophetic ministry—rebuilding a church governed by voices aligned with God rather than Balaam.
+                  </p>
                 </div>
-                <h3 className="text-xl font-bold text-navy-900">
-                  Intercultural Leadership
-                </h3>
-                <p className="text-sm text-navy-900/80 leading-relaxed font-light">
-                  Tools for educators and mentors forming leaders who bridge ethnic divides, foster ecumenical dialogue, and represent the African voice in global intellectual circles.
-                </p>
+                <div className="pt-4 border-t border-cream-300 text-xs font-semibold text-gold-700">
+                  Frameworks for Restoration
+                </div>
               </div>
+
             </div>
           </div>
         </section>
 
-        {/* ===================== TABLE OF CONTENTS ===================== */}
+        {/* ===================== TABLE OF CONTENTS / CHAPTER BREAKDOWN ===================== */}
         <section className="py-16 sm:py-24 bg-[#F8F5EE]">
           <div className="max-w-4xl mx-auto px-5 sm:px-8">
             <div className="space-y-3 mb-12">
-              <span className="text-xs font-bold tracking-widest text-gold-600 uppercase block">
+              <span className="text-xs font-bold tracking-widest text-[#C2A25C] uppercase block">
                 TABLE OF CONTENTS
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-navy-900">
                 Chapter Breakdown
               </h2>
               <p className="text-sm text-slate-600 font-light">
-                An interdisciplinary journey structured across 6 core chapters (242 pages).
+                Structured across 8 comprehensive chapters tracing the biblical text to contemporary ecclesiastical realities.
               </p>
             </div>
 
@@ -408,7 +438,7 @@ export default function BookPage() {
                     className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 touch-manipulation hover:bg-cream-50 transition-colors"
                   >
                     <div className="flex items-center gap-4">
-                      <span className="text-xs font-bold text-gold-600 uppercase tracking-wider">
+                      <span className="text-xs font-bold text-gold-600 uppercase tracking-wider shrink-0">
                         {ch.num}
                       </span>
                       <h3 className="text-base sm:text-lg font-bold text-navy-900">
@@ -426,7 +456,7 @@ export default function BookPage() {
                   </button>
 
                   {expandedChapter === idx && (
-                    <div className="px-5 pb-6 sm:px-6 sm:pb-6 text-sm text-navy-900/80 leading-relaxed border-t border-cream-200 pt-4 bg-cream-50/50">
+                    <div className="px-5 pb-6 sm:px-6 sm:pb-6 text-sm text-navy-900/80 leading-relaxed border-t border-cream-200 pt-4 bg-cream-50/50 animate-in fade-in duration-200">
                       {ch.summary}
                     </div>
                   )}
@@ -436,86 +466,86 @@ export default function BookPage() {
           </div>
         </section>
 
-        {/* ===================== PRAISE & TESTIMONIALS ===================== */}
+        {/* ===================== ABOUT THE AUTHOR SPOTLIGHT ===================== */}
         <section className="py-16 sm:py-24 bg-white border-t border-cream-200">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-            <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-              <span className="text-xs font-bold tracking-widest text-gold-600 uppercase block">
-                EARLY PRAISE &amp; ENDORSEMENTS
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-navy-900">
-                What Scholars &amp; Leaders Are Saying
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <div className="bg-[#F8F5EE] p-8 rounded-2xl border border-cream-300 space-y-4 flex flex-col justify-between">
-                <p className="text-sm sm:text-base font-serif italic text-navy-900 leading-relaxed">
-                  &ldquo;Chris Gankon offers a rare, lucid synthesis of theological conviction and hardheaded sociological observation. Essential reading for all who care about the future of faith in the Global South.&rdquo;
-                </p>
-                <div className="pt-4 border-t border-cream-300">
-                  <h4 className="text-xs font-bold text-navy-900 uppercase tracking-wider">
-                    Dr. Kwame Mensah
-                  </h4>
-                  <p className="text-xs text-slate-500">
-                    Professor of Intercultural Studies, Nairobi
-                  </p>
+          <div className="max-w-5xl mx-auto px-5 sm:px-8">
+            <div className="bg-[#081726] text-white rounded-3xl p-8 sm:p-12 lg:p-16 shadow-2xl relative overflow-hidden">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
+                
+                {/* Author Photo */}
+                <div className="md:col-span-4 flex justify-center">
+                  <div className="relative w-44 h-44 sm:w-56 sm:h-56 rounded-full overflow-hidden border-4 border-[#C2A25C] shadow-xl">
+                    <Image
+                      src="/assets/about.png"
+                      alt="Chris Enoch Anthony Gankon"
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
                 </div>
-              </div>
 
-              <div className="bg-[#F8F5EE] p-8 rounded-2xl border border-cream-300 space-y-4 flex flex-col justify-between">
-                <p className="text-sm sm:text-base font-serif italic text-navy-900 leading-relaxed">
-                  &ldquo;A refreshing and urgent call for Christians in Africa to inhabit the political realm not with entitlement, but with sacrificial wisdom and public integrity.&rdquo;
-                </p>
-                <div className="pt-4 border-t border-cream-300">
-                  <h4 className="text-xs font-bold text-navy-900 uppercase tracking-wider">
-                    Rt. Rev. E. A. Adebayo
-                  </h4>
-                  <p className="text-xs text-slate-500">
-                    Episcopal Chancellor &amp; Public Policy Fellow
+                {/* Author Bio Details from Book PDF */}
+                <div className="md:col-span-8 space-y-4">
+                  <span className="text-xs font-bold tracking-widest text-gold-400 uppercase block">
+                    ABOUT THE AUTHOR
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                    Chris Enoch Anthony Gankon (Ph.D)
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
+                    Chris Enoch Anthony Gankon (Ph.D) is a seasoned intercultural scholar and educator with extensive experience in teaching, research, and leadership. He is the founder and president of the <strong>International Peace and Development Initiative</strong>.
                   </p>
+                  <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
+                    The nonprofit organization advocates for peace and development projects in Nigeria, Africa, and beyond. He risks his life daily by exposing corruption and terrorism in Nigeria and internationally.
+                  </p>
+                  <div className="pt-3 flex flex-wrap gap-3">
+                    <Link
+                      href="/#about"
+                      className="inline-flex items-center gap-2 text-xs font-bold text-gold-400 hover:text-gold-300 transition-colors"
+                    >
+                      <span>Read Full Academic Profile</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                    <span className="text-slate-600">·</span>
+                    <a
+                      href="https://intlpeace.org"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white transition-colors"
+                    >
+                      <span>intlpeace.org</span>
+                      <ExternalLink className="w-3 h-3 text-gold-400" />
+                    </a>
+                  </div>
                 </div>
-              </div>
 
-              <div className="bg-[#F8F5EE] p-8 rounded-2xl border border-cream-300 space-y-4 flex flex-col justify-between">
-                <p className="text-sm sm:text-base font-serif italic text-navy-900 leading-relaxed">
-                  &ldquo;Clear, compelling, and pastorally sensitive. Gankon bridges the classroom and the street with remarkable grace and intellectual honesty.&rdquo;
-                </p>
-                <div className="pt-4 border-t border-cream-300">
-                  <h4 className="text-xs font-bold text-navy-900 uppercase tracking-wider">
-                    Prof. Sarah Jenkins
-                  </h4>
-                  <p className="text-xs text-slate-500">
-                    Cook School of Intercultural Studies, Biola University
-                  </p>
-                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* ===================== INSTITUTIONAL & BULK ORDERS ===================== */}
-        <section className="py-16 sm:py-24 bg-[#081726] text-white">
+        {/* ===================== BULK & INSTITUTIONAL ADOPTIONS ===================== */}
+        <section className="py-16 sm:py-24 bg-[#FAF8F5] border-t border-cream-300">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-8 space-y-4">
-                <span className="text-xs font-bold tracking-widest text-gold-400 uppercase block">
-                  COURSE ADOPTIONS · SEMINARY LIBRARIES · BOOK CLUBS
+              <div className="lg:col-span-8 space-y-3">
+                <span className="text-xs font-bold tracking-widest text-[#C2A25C] uppercase block">
+                  CHURCH LEADERSHIP · SEMINARIES · BIBLE COLLEGES
                 </span>
-                <h3 className="text-3xl sm:text-4xl font-bold tracking-tight">
-                  Ordering for Your University, Church or Seminary?
+                <h3 className="text-3xl sm:text-4xl font-bold tracking-tight text-navy-900">
+                  Bulk Orders for Seminaries &amp; Ministerial Fellowships
                 </h3>
-                <p className="text-sm sm:text-base text-slate-300 font-light leading-relaxed max-w-2xl">
-                  We provide special academic tier pricing (up to 40% discount) for orders of 10+ copies, alongside complimentary instructor desk copies and discussion guides for faculty.
+                <p className="text-sm sm:text-base text-slate-600 font-light leading-relaxed max-w-2xl">
+                  We provide special academic tier discounts (up to 40% off) for orders of 10 or more copies for Bible colleges, seminary cohorts, pastoral retreats, and church study initiatives.
                 </p>
               </div>
               <div className="lg:col-span-4 flex lg:justify-end">
                 <Link
                   href="/#contact"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gold-500 hover:bg-gold-400 active:bg-gold-600 text-navy-950 px-8 py-4 rounded-full text-sm font-semibold transition-all shadow-lg"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-navy-900 hover:bg-navy-800 text-white px-8 py-4 rounded-full text-sm font-semibold transition-all shadow-md"
                 >
-                  <span>Request Bulk Quote</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span>Request Institutional Quote</span>
+                  <ArrowRight className="w-4 h-4 text-gold-400" />
                 </Link>
               </div>
             </div>
@@ -523,13 +553,69 @@ export default function BookPage() {
         </section>
       </main>
 
-      {/* ===================== SHOPIFY GUEST CHECKOUT MODAL / POPUP ===================== */}
+      {/* ===================== CHAPTER EXCERPT PREVIEW MODAL ===================== */}
+      {excerptModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in">
+          <div className="bg-[#FAF8F5] text-navy-950 w-full max-w-2xl max-h-[85vh] rounded-3xl p-6 sm:p-10 shadow-2xl relative flex flex-col border border-cream-300">
+            <div className="flex items-center justify-between pb-4 border-b border-cream-300">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-gold-600 block">
+                  PROLOGUE &amp; SAMPLE EXCERPT
+                </span>
+                <h3 className="text-xl font-bold text-navy-900">
+                  Chapter 1: The Sobering Reality
+                </h3>
+              </div>
+              <button
+                onClick={() => setExcerptModalOpen(false)}
+                className="p-2 rounded-full hover:bg-cream-200 text-slate-500 transition-colors"
+                aria-label="Close"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto py-6 space-y-4 text-sm sm:text-base leading-relaxed text-navy-900/85 font-serif">
+              <p className="first-letter:text-5xl first-letter:font-bold first-letter:text-navy-900 first-letter:float-left first-letter:mr-3 first-letter:leading-none">
+                Not every prophetic voice speaks of God. In contemporary religious culture, we have grown accustomed to equating vocal confidence, dramatic stage theatrics, and supernatural assertions with genuine divine commission. We assume that where there is spiritual perception, there must also be godly character.
+              </p>
+              <p>
+                Yet the dramatic narrative of Numbers 22 confronts us with an uncomfortable, haunting truth: genuine spiritual sensitivity can coexist with corrupt motivation. Balaam was no fraud in the crude sense; his eyes were opened, he heard the words of God, and he saw the vision of the Almighty.
+              </p>
+              <p className="italic text-slate-700 border-l-2 border-[#C2A25C] pl-4 py-2 font-sans text-sm bg-cream-100/60 rounded-r-lg">
+                &ldquo;Balaam&apos;s tragedy was not that he lacked spiritual gifting, but that his gifting had a price tag. The moment a prophet begins to calculate what God&apos;s voice is worth in silver and gold, the spirit of Balaam has claimed the pulpit.&rdquo;
+              </p>
+              <p>
+                Today, the subtle tactics of seductive spirituality, manipulation, moral flexibility, and the commercialization of the prophetic are quietly infiltrating congregations across Africa and worldwide. This book is an alarm sounded at midnight: a call to dismantle the commercial bazaar erected in God&apos;s sanctuary and return to voices aligned strictly with the Holy Spirit.
+              </p>
+            </div>
+
+            <div className="pt-4 border-t border-cream-300 flex items-center justify-between">
+              <span className="text-xs text-slate-500 font-sans">
+                Excerpt from pages 1–4
+              </span>
+              <button
+                onClick={() => {
+                  setExcerptModalOpen(false);
+                  setCheckoutModalOpen(true);
+                }}
+                className="inline-flex items-center gap-2 bg-navy-900 text-white px-5 py-2.5 rounded-full text-xs font-semibold hover:bg-navy-800 transition-colors font-sans"
+              >
+                <span>Order Full Book (${totalPrice})</span>
+                <ArrowRight className="w-3.5 h-3.5 text-gold-400" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ===================== SHOPIFY GUEST CHECKOUT MODAL ===================== */}
       {checkoutModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-in fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 animate-in fade-in">
           <div className="bg-white text-navy-950 w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl relative space-y-6">
             <button
               onClick={() => setCheckoutModalOpen(false)}
-              className="absolute top-5 right-5 p-2 rounded-full hover:bg-cream-100 text-slate-500"
+              className="absolute top-5 right-5 p-2 rounded-full hover:bg-cream-100 text-slate-500 transition-colors"
               aria-label="Close"
             >
               <X className="w-5 h-5" />
@@ -540,11 +626,11 @@ export default function BookPage() {
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Shopify Guest Checkout</span>
               </div>
-              <h3 className="text-2xl font-bold text-navy-900">
+              <h3 className="text-2xl font-bold text-navy-900 tracking-tight">
                 Ready for Secure Checkout
               </h3>
               <p className="text-xs text-slate-500">
-                You will be transferred directly to Shopify&apos;s checkout page. <strong>No password or customer login is required</strong>.
+                You will be transferred directly to Shopify&apos;s checkout page. <strong>No customer login or password is required</strong>.
               </p>
             </div>
 
@@ -559,8 +645,8 @@ export default function BookPage() {
                 <span className="font-semibold text-navy-900">{quantity}</span>
               </div>
               <div className="flex justify-between items-center text-xs text-slate-500">
-                <span>Shipping</span>
-                <span className="text-emerald-700 font-medium">Calculated at checkout</span>
+                <span>Book Title</span>
+                <span className="text-navy-900 font-medium text-right text-xs">Prophets with the Spirit of Balaam</span>
               </div>
               <div className="border-t border-cream-300 pt-2 flex justify-between items-center text-base font-bold text-navy-900">
                 <span>Total Due</span>
@@ -598,62 +684,6 @@ export default function BookPage() {
                 className="w-full text-center text-xs font-semibold text-slate-500 hover:text-navy-900 py-1"
               >
                 Cancel and return to book details
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ===================== CHAPTER EXCERPT PREVIEW MODAL ===================== */}
-      {excerptModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 animate-in fade-in">
-          <div className="bg-[#FAF8F5] text-navy-950 w-full max-w-2xl max-h-[85vh] rounded-3xl p-6 sm:p-10 shadow-2xl relative flex flex-col">
-            <div className="flex items-center justify-between pb-4 border-b border-cream-300">
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-gold-600 block">
-                  SAMPLE EXCERPT
-                </span>
-                <h3 className="text-xl font-bold text-navy-900">
-                  Chapter 1: The African Theological Horizon
-                </h3>
-              </div>
-              <button
-                onClick={() => setExcerptModalOpen(false)}
-                className="p-2 rounded-full hover:bg-cream-200 text-slate-500"
-                aria-label="Close"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="flex-1 overflow-y-auto py-6 space-y-4 text-sm sm:text-base leading-relaxed text-navy-900/85 font-serif">
-              <p className="first-letter:text-5xl first-letter:font-bold first-letter:text-navy-900 first-letter:float-left first-letter:mr-3 first-letter:leading-none">
-                Christian scholarship in Africa has long arrived at an unavoidable intersection. For decades, the dominant academic centers of the Global North formulated the questions, curated the bibliographies, and arbitrated the legitimacy of African religious expression.
-              </p>
-              <p>
-                Yet across the vibrant prayer camps of Nairobi, the lively seminary lecture halls of Kagoro, and the bustling public markets of Lagos, the church in Africa is not a passive recipient of external dogma. It is a living, pulsating theological reality that challenges our assumptions about modern secularization, communal responsibility, and the nature of public witness.
-              </p>
-              <p className="italic text-slate-600 border-l-2 border-gold-500 pl-4 py-1 font-sans text-sm">
-                &ldquo;To speak of African theology is not to speak of an exotic tributary to a Western mainstream; it is to witness the very epicenter of world Christianity wrestling with poverty, power, and resurrection hope.&rdquo;
-              </p>
-              <p>
-                In this chapter, we investigate what occurs when academic inquiry relinquishes its detachment and sits humbly at the feet of community elders, market women whose faith sustains whole neighborhoods, and young reformers advocating for democratic renewal.
-              </p>
-            </div>
-
-            <div className="pt-4 border-t border-cream-300 flex items-center justify-between">
-              <span className="text-xs text-slate-500 font-sans">
-                Excerpt from pages 3–5
-              </span>
-              <button
-                onClick={() => {
-                  setExcerptModalOpen(false);
-                  setCheckoutModalOpen(true);
-                }}
-                className="inline-flex items-center gap-2 bg-navy-900 text-white px-5 py-2.5 rounded-full text-xs font-semibold hover:bg-navy-800 transition-colors font-sans"
-              >
-                <span>Order full book (${totalPrice})</span>
-                <ArrowRight className="w-3.5 h-3.5 text-gold-400" />
               </button>
             </div>
           </div>
