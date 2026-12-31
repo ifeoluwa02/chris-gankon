@@ -2,9 +2,16 @@
   "name": "chris-gankon",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
   "scripts": {
     "dev": "next dev",
+    "dev:chris": "next dev",
+    "dev:intlpeace": "npm --workspace=intlpeace run dev",
     "build": "next build",
+    "build:intlpeace": "npm --workspace=intlpeace run build",
+    "build:all": "npm run build && npm --workspace=intlpeace run build",
     "start": "next start",
     "lint": "next lint"
   },

@@ -21,7 +21,7 @@ export default function Navbar() {
   }, [mobileMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-cream-200 transition-all duration-200">
+    <header className="print:hidden sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-cream-200 transition-all duration-200">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between">
         {/* Monogram / Brand */}
         <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group touch-manipulation">
@@ -46,21 +46,21 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8 lg:gap-10">
+        <nav className="hidden md:flex items-center gap-6 lg:gap-8">
           <Link
-            href="#about"
+            href="/#about"
             className="text-sm font-medium text-navy-900/80 hover:text-navy-900 hover:font-semibold transition-all"
           >
             About
           </Link>
           <Link
-            href="#scholarship"
+            href="/#scholarship"
             className="text-sm font-medium text-navy-900/80 hover:text-navy-900 hover:font-semibold transition-all"
           >
             Scholarship
           </Link>
           <Link
-            href="#consultancy"
+            href="/#consultancy"
             className="text-sm font-medium text-navy-900/80 hover:text-navy-900 hover:font-semibold transition-all"
           >
             Consultancy
@@ -70,6 +70,12 @@ export default function Navbar() {
             className="text-sm font-medium text-navy-900/80 hover:text-navy-900 hover:font-semibold transition-all"
           >
             The Book
+          </Link>
+          <Link
+            href="/letters"
+            className="text-sm font-medium text-navy-900/80 hover:text-navy-900 hover:font-semibold transition-all"
+          >
+            Letters
           </Link>
           <Link
             href="/blog"
@@ -95,7 +101,7 @@ export default function Navbar() {
             />
           </button>
           <Link
-            href="#contact"
+            href="/#contact"
             className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-navy-900 text-white text-sm font-medium hover:bg-navy-800 transition-all shadow-sm"
           >
             Let&apos;s talk
@@ -105,7 +111,7 @@ export default function Navbar() {
         {/* Mobile menu trigger - 48px touch target */}
         <div className="md:hidden flex items-center gap-2">
           <Link
-            href="#contact"
+            href="/#contact"
             className="inline-flex items-center justify-center px-4 py-2 rounded-full bg-navy-900 text-white text-xs font-semibold"
           >
             Let&apos;s talk
@@ -126,7 +132,7 @@ export default function Navbar() {
           <div className="bg-white border-b border-cream-200 px-6 py-6 space-y-5 shadow-2xl animate-in slide-in-from-top-4 duration-200">
             <nav className="flex flex-col space-y-1 divide-y divide-cream-100">
               <Link
-                href="#about"
+                href="/#about"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-3.5 text-base font-semibold text-navy-900 flex items-center justify-between"
               >
@@ -134,7 +140,7 @@ export default function Navbar() {
                 <ArrowRight className="w-4 h-4 text-slate-400" />
               </Link>
               <Link
-                href="#scholarship"
+                href="/#scholarship"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-3.5 text-base font-semibold text-navy-900 flex items-center justify-between"
               >
@@ -142,7 +148,7 @@ export default function Navbar() {
                 <ArrowRight className="w-4 h-4 text-slate-400" />
               </Link>
               <Link
-                href="#consultancy"
+                href="/#consultancy"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-3.5 text-base font-semibold text-navy-900 flex items-center justify-between"
               >
@@ -155,6 +161,14 @@ export default function Navbar() {
                 className="py-3.5 text-base font-semibold text-navy-900 flex items-center justify-between"
               >
                 <span>The Book</span>
+                <ArrowRight className="w-4 h-4 text-slate-400" />
+              </Link>
+              <Link
+                href="/letters"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-3.5 text-base font-semibold text-navy-900 flex items-center justify-between"
+              >
+                <span>Open Letters &amp; Appeals</span>
                 <ArrowRight className="w-4 h-4 text-slate-400" />
               </Link>
               <Link
@@ -185,7 +199,7 @@ export default function Navbar() {
 
             <div className="pt-2">
               <Link
-                href="#contact"
+                href="/#contact"
                 onClick={() => setMobileMenuOpen(false)}
                 className="inline-flex w-full items-center justify-center gap-2 py-4 rounded-full bg-navy-900 text-white text-sm font-semibold shadow-md active:bg-navy-800"
               >

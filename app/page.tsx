@@ -8,6 +8,7 @@ import BookSection from "@/components/BookSection";
 import AcademicJourney from "@/components/AcademicJourney";
 import TeachingFormation from "@/components/TeachingFormation";
 import TheApproach from "@/components/TheApproach";
+import OpenLettersSection from "@/components/OpenLettersSection";
 import BlogSection from "@/components/BlogSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
@@ -25,6 +26,7 @@ export default function Home() {
       <AcademicJourney />
       <TeachingFormation />
       <TheApproach />
+      <OpenLettersSection />
       <BlogSection />
       <ContactSection />
       <Footer />
