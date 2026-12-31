@@ -4,7 +4,7 @@ import { ArrowUp } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#050E17] text-white pt-14 pb-10 sm:pt-16 sm:pb-12 border-t border-white/10">
+    <footer className="print:hidden bg-[#050E17] text-white pt-14 pb-10 sm:pt-16 sm:pb-12 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-10 sm:space-y-12">
         
         {/* Top Row: Name Branding & Links */}
@@ -33,17 +33,20 @@ export default function Footer() {
           </Link>
 
           <nav className="flex flex-wrap items-center gap-5 sm:gap-8 text-xs sm:text-sm font-medium text-slate-300">
-            <Link href="#about" className="hover:text-gold-400 transition-colors py-1">
+            <Link href="/#about" className="hover:text-gold-400 transition-colors py-1">
               About
             </Link>
-            <Link href="#scholarship" className="hover:text-gold-400 transition-colors py-1">
+            <Link href="/#scholarship" className="hover:text-gold-400 transition-colors py-1">
               Scholarship
             </Link>
-            <Link href="#consultancy" className="hover:text-gold-400 transition-colors py-1">
+            <Link href="/#consultancy" className="hover:text-gold-400 transition-colors py-1">
               Consultancy
             </Link>
             <Link href="/#the-book" className="hover:text-gold-400 transition-colors py-1">
               The book
+            </Link>
+            <Link href="/letters" className="hover:text-gold-400 transition-colors py-1">
+              Open Letters
             </Link>
             <Link href="/blog" className="hover:text-gold-400 transition-colors py-1">
               Blog

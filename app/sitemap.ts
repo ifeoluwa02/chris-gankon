@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { articles } from "@/data/articles";
+import { openLetters } from "@/data/letters";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://chrisgankon.com";
@@ -26,12 +27,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${siteUrl}/letters`,
+      lastModified: currentDate,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${siteUrl}/blog`,
       lastModified: currentDate,
       changeFrequency: "daily",
       priority: 0.85,
     },
   ];
+
+  // Dynamic open letters
+  const letterRoutes: MetadataRoute.Sitemap = openLetters.map((letter) => ({
+    url: `${siteUrl}/letters/${letter.slug}`,
+    lastModified: currentDate,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
 
   // Dynamic blog articles
   const blogRoutes: MetadataRoute.Sitemap = articles.map((article) => ({
@@ -41,6 +56,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: article.featured ? 0.8 : 0.7,
   }));
 
-  return [...staticRoutes, ...blogRoutes];
+  return [...staticRoutes, ...letterRoutes, ...blogRoutes];
 }
-
